@@ -394,7 +394,7 @@ function overviewSvg() {
 const ol = (a) => `<ol>${a.map((x) => `<li>${x}</li>`).join('')}</ol>`;
 const ul = (a) => `<ul>${a.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 const CARDS = [
-  { sc: 0, when: '~12 min', tag: 'Unopposed',
+  { sc: 0, when: '~10 min', tag: 'Unopposed',
     setup: '7 lanes of 4 · a coach per lane',
     groups: 'Each lane: 2 at one end, 1 in the middle, 1 at the other end. Pitches 1–3 have 2 lanes, Pitch 4 has 1.', coach: 'Pitch 1: C1, C5 · Pitch 2: C2, C6 · Pitch 3: C3, C7 · Pitch 4: C4.', then: 'Drinks. One player from each of Pitches 1–3 walks to Pitch 4, so every pitch has 7.' },
   { sc: 1, when: '~10 min', tag: 'Matched up 1 v 1',
@@ -425,7 +425,7 @@ const card = (c) => {
 const legend = `<div class="legend"><span><i class="dot" style="background:${R}"></i> team</span><span><i class="dot" style="background:${Y}"></i> defender / bibs</span><span><i class="sq">C1</i> coach</span><span><i class="badge">1</i> step</span><span><i class="dash"></i> pass</span><span><i class="solid"></i> run</span><span>〰 dribble</span></div>`;
 const timeline = [
   ['~5 min', 'Warm-up', 'Coach’s choice'],
-  ['~12 min', '1 Pass, Turn, Go', '7 lanes of 4, a coach each'],
+  ['~10 min', '1 Pass, Turn, Go', '7 lanes of 4, a coach each'],
   ['~10 min', '2 Round the Goal 1 v 1', '4 groups of 7, one per pitch. Swap attackers and defenders halfway'],
   ['~10 min', '3 Round the Goal 2 v 2', 'Same groups. Swap attackers and defenders halfway'],
   ['~15 min', 'Games', '4 v 4 on Pitches 1–2, 3 v 3 on Pitches 3–4'],
@@ -511,9 +511,6 @@ ${WHO.map((r) => `<tr><th>${r[0]}</th>${r.slice(1).map((c) => `<td>${c}</td>`).j
 <div>
 <div class="box"><h3>Kit</h3>
 ${ul(['8 small goals: 2 per pitch', 'About 50 cones', 'About 20 balls: 1 per lane, then a ball for each attacker in the line', '16 bibs: 4 per pitch, for defenders and games'])}
-</div>
-<div class="box"><h3>Videos</h3>
-Each practice has a short video (link on its card) to send to the coaches on WhatsApp.
 </div>
 </div></div>
 </section>
