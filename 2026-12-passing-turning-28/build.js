@@ -186,7 +186,7 @@ function warmUp() {
 
 // ---- Practice 1: pass, turn, go. Lane of 4 (left) and lane of 3 (right) on every pitch
 function passTurnGo() {
-  const lanes = [{ x: 4, t0: 0, st: { bot: ['a', 'b'], mid: 'c', top: ['d'] } }, { x: 11, t0: 0.6, st: { bot: ['e'], mid: 'f', top: ['g'] } }];
+  const lanes = [{ x: 4, t0: 0, st: { bot: ['a', 'b'], mid: 'c', top: ['d'] } }, { x: 11, t0: 0.6, st: { bot: ['e', 'h'], mid: 'f', top: ['g'] } }];
   const FRONT = { bot: 16.8, top: 3.2 }, OUTW = { bot: 1, top: -1 };
   const TURN = [['inside', 'Turn with the inside of the foot'], ['outside', 'Turn with the outside of the foot'], ['run', 'Open up and let it run across you']];
   const reps = TURN.map(([turn, txt], r) => {
@@ -216,7 +216,7 @@ function passTurnGo() {
     });
     return { dur: 5.8, actors, balls, steps: [[0, 1, 'Pass into the middle player'], [1.0, 2, txt], [2.0, 3, 'Dribble to the other end'], [3.0, 4, 'Passer jogs into the middle']] };
   });
-  return { file: '1-pass-turn-go', title: '1 · Pass, Turn, Go', sub: 'Lane of 4 and lane of 3 on each pitch · a coach per lane', w: PW, h: PH,
+  return { file: '1-pass-turn-go', title: '1 · Pass, Turn, Go', sub: '7 lanes of 4 · a coach per lane', w: PW, h: PH,
     goals: TOP_GOALS, cones: [...corners, ...laneCones], coaches: [[1.4, 10, 1], [13.6, 10, 5]], reps,
     what: ['Pass into the middle player.', 'They turn: inside, outside, or let it run.', 'Dribble to the far end.', 'Passer jogs into the middle. Keep it going.'] };
 }
@@ -284,15 +284,16 @@ function games() {
     { id: 'y1', col: Y, face: [0, 1], path: [[0, 7, 10], [1.0, 6.2, 10.6], [2.3, 5.4, 9.4], [3.2, 6.2, 8.0]] },
     { id: 'y2', col: Y, face: [0, 1], path: [[0, 8.8, 4.0], [2.8, 8.6, 4.9], [3.4, 8.0, 4.6], [4.0, 7.4, 2.6]] },
     { id: 'y3', col: Y, face: [0, 1], path: [[0, 5, 3.5], [2.5, 5.5, 3.8], [3.6, 10, 5]] },
+    { id: 'y4', col: Y, face: [0, 1], path: [[0, 10, 14], [2.0, 9.6, 12], [3.6, 8.6, 9.2]] },
   ];
-  return { file: '4-games-4v3', title: 'Games · 4 v 3', sub: 'Four games at once, one per pitch · no goalkeepers', w: PW, h: PH,
+  return { file: '4-games', title: 'Games: even teams', sub: '4 v 4 on Pitches 1–2 · 3 v 3 on Pitches 3–4', w: PW, h: PH,
     goals: [[7.5, 0, -1], [7.5, PH, 1]], cones: corners, coaches: [[-1.4, 10, 1], [16.4, 10, 5]],
     reps: [{ dur: 6.0, actors, look: [[1.8, 2.7, 'r4']], balls: [[[0, 'r1'], [1.0, 'r2'], [2.3, 'r2'], [2.9, 'r4'], [3.9, 'r4'], [4.4, 6.9, -0.5]]],
-      steps: [[0, 1, '4 v 3. No goalkeepers'], [0.9, 2, 'Open up to receive'], [2.4, 3, 'Look, turn and play forward'], [4.2, 4, 'Score!']] }],
+      steps: [[0, 1, 'Even games. No goalkeepers'], [0.9, 2, 'Open up to receive'], [2.4, 3, 'Look, turn and play forward'], [4.2, 4, 'Score!']] }],
     what: ['A straight game on each pitch.', 'No goalkeepers. Let them play.'], noBadges: true };
 }
 
-const SCENES = [passTurnGo(), oneVone(), twoVtwo()];
+const SCENES = [passTurnGo(), oneVone(), twoVtwo(), games()];
 const SCENES_JSON = JSON.stringify(SCENES);
 SCENES.forEach(E.prepScene);
 
@@ -372,15 +373,15 @@ function staticSvg(sc) {
 }
 
 // whole-area layout: 4 pitches in a 2 x 2 block
-const TEAMS = [['1', 'C1 + C5'], ['2', 'C2 + C6'], ['3', 'C3 + C7'], ['4', 'C4']];
+const TEAMS = [['Lanes 1–2', 'C1 + C5'], ['Lanes 3–4', 'C2 + C6'], ['Lanes 5–6', 'C3 + C7'], ['Lane 7', 'C4']];
 function overviewSvg() {
   const O = [[0, 0], [19, 0], [0, 24], [19, 24]], b = [];
   O.forEach(([ox, oy], i) => {
     b.push(pitchRect(ox, oy, PW, PH));
     TOP_GOALS.forEach(([x, y, d]) => b.push(goal(ox + x, oy + y, d)));
-    [...corners, ...laneCones].forEach(([x, y]) => b.push(cone(ox + x, oy + y)));
+    [...corners, ...(i === 3 ? laneCones.slice(0, 5) : laneCones)].forEach(([x, y]) => b.push(cone(ox + x, oy + y)));
     b.push(text(ox + 7.5, oy + 8.6, `Pitch ${i + 1}`, { size: 24, bold: true }));
-    b.push(text(ox + 7.5, oy + 11, `Team ${TEAMS[i][0]} (7)`, { size: 17 }));
+    b.push(text(ox + 7.5, oy + 11, TEAMS[i][0], { size: 17 }));
     b.push(text(ox + 7.5, oy + 13.2, TEAMS[i][1], { size: 17, bold: true, fill: '#2c6b2c' }));
   });
   b.push(text(7.5, 21.9, '15 × 20 m each', { size: 10 }));
@@ -394,14 +395,18 @@ const ol = (a) => `<ol>${a.map((x) => `<li>${x}</li>`).join('')}</ol>`;
 const ul = (a) => `<ul>${a.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 const CARDS = [
   { sc: 0, when: '~12 min', tag: 'Unopposed',
-    setup: '8 lanes: four lanes of 4, four lanes of 3 · a coach per lane',
-    groups: 'Lane of 4: 2 at one end, 1 in the middle, 1 at the other end. Lane of 3: 1, 1, 1.', coach: 'C1–C4 take the lane of 4. C5–C7 take the lane of 3. Pitch 4: C4 stands between both lanes.', then: 'Drinks. Lane cones off, team back together.' },
+    setup: '7 lanes of 4 · a coach per lane',
+    groups: 'Each lane: 2 at one end, 1 in the middle, 1 at the other end. Pitches 1–3 have 2 lanes, Pitch 4 has 1.', coach: 'Pitch 1: C1, C5 · Pitch 2: C2, C6 · Pitch 3: C3, C7 · Pitch 4: C4.', then: 'Drinks. One player from each of Pitches 1–3 walks to Pitch 4, so every pitch has 7.' },
   { sc: 1, when: '~10 min', tag: 'Matched up 1 v 1',
-    setup: '4 pitches · 7 per pitch · half attack, half defend · swap after 5 min',
-    groups: 'Attackers (3–4) line up behind the server, a ball each: server → receiver → back of the line. Defenders (3–4) wait behind the goals and take turns. Swap after about 5 minutes.', coach: 'Same coaches, same pitch.', then: 'Drinks. Same set-up, defenders go in twos.' },
+    setup: '4 groups of 7 · one per pitch · half attack, half defend · swap after 5 min',
+    groups: 'Attackers (3–4) line up behind the server: server → receiver → back of the line. Defenders (3–4) wait behind the goals and take turns. Swap after about 5 minutes.', coach: 'Same coaches, same pitch.', then: 'Drinks. Same groups, defenders go in twos.' },
   { sc: 2, when: '~10 min', tag: 'Matched up 2 v 2',
-    setup: '4 pitches · 7 per pitch · half attack, half defend · swap after 5 min',
-    groups: 'Attackers go in pairs from the line (server and receiver). Defenders go in pairs from behind the goals. Swap after about 5 minutes.', coach: 'Same coaches, same pitch.', then: 'Drinks, then even games for the last 15 minutes.' },
+    setup: '4 groups of 7 · one per pitch · half attack, half defend · swap after 5 min',
+    groups: 'Attackers go in pairs from the line (server and receiver). Defenders go in pairs from behind the goals. Swap after about 5 minutes.', coach: 'Same coaches, same pitch.', then: 'Drinks. One goal moves to the bottom line. One player from Pitch 3 joins Pitch 1, one from Pitch 4 joins Pitch 2.' },
+  { sc: 3, when: '~15 min', tag: 'Even games',
+    setup: '4 v 4 on Pitches 1 and 2 · 3 v 3 on Pitches 3 and 4',
+    what: ['Even teams, one goal each end.', 'No goalkeepers. Let them play.'],
+    groups: 'Pitch 1: 4 v 4 · Pitch 2: 4 v 4 · Pitch 3: 3 v 3 · Pitch 4: 3 v 3.', coach: 'Same coaches, same pitch.', then: 'Everyone in, a word of praise, pack away.' },
 ];
 const card = (c) => {
   const sc = SCENES[c.sc];
@@ -420,10 +425,16 @@ const card = (c) => {
 const legend = `<div class="legend"><span><i class="dot" style="background:${R}"></i> team</span><span><i class="dot" style="background:${Y}"></i> defender / bibs</span><span><i class="sq">C1</i> coach</span><span><i class="badge">1</i> step</span><span><i class="dash"></i> pass</span><span><i class="solid"></i> run</span><span>〰 dribble</span></div>`;
 const timeline = [
   ['~5 min', 'Warm-up', 'Coach’s choice'],
-  ['~12 min', '1 Pass, Turn, Go', '8 lanes of 4 or 3'],
-  ['~10 min', '2 Round the Goal 1 v 1', 'Teams of 7, own pitch. Swap attackers and defenders halfway'],
-  ['~10 min', '3 Round the Goal 2 v 2', 'Teams of 7, own pitch. Swap attackers and defenders halfway'],
-  ['~15 min', 'Games', 'Even games'],
+  ['~12 min', '1 Pass, Turn, Go', '7 lanes of 4, a coach each'],
+  ['~10 min', '2 Round the Goal 1 v 1', '4 groups of 7, one per pitch. Swap attackers and defenders halfway'],
+  ['~10 min', '3 Round the Goal 2 v 2', 'Same groups. Swap attackers and defenders halfway'],
+  ['~15 min', 'Games', '4 v 4 on Pitches 1–2, 3 v 3 on Pitches 3–4'],
+];
+const WHO = [
+  ['Coaches', 'C1 + C5', 'C2 + C6', 'C3 + C7', 'C4'],
+  ['Pass, Turn, Go', '2 lanes (8)', '2 lanes (8)', '2 lanes (8)', '1 lane (4)'],
+  ['Round the Goal', '7 <i>(1 to P4)</i>', '7 <i>(1 to P4)</i>', '7 <i>(1 to P4)</i>', '7 <i>(+3)</i>'],
+  ['Games', '4 v 4 <i>(+1 from P3)</i>', '4 v 4 <i>(+1 from P4)</i>', '3 v 3 <i>(1 to P1)</i>', '3 v 3 <i>(1 to P2)</i>'],
 ];
 
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Passing and Turning Session</title>
@@ -465,6 +476,8 @@ dd { margin: .3mm 0 0; }
 .dash { width: 7mm; border-top: 1.4px dashed #1f2a1f; display: inline-block; }
 .solid { width: 7mm; border-top: 1.6px solid #1f2a1f; display: inline-block; }
 .vid a { color: inherit; }
+.who { font-size: 10pt; } .who th, .who td { padding: 1mm 1.6mm; } .who tbody th { background: #eef5eb; color: #1c241c; text-align: left; white-space: nowrap; } .who i { color: #4a554a; font-style: normal; font-size: 8pt; display: block; }
+.note { font-size: 9pt; color: #4a554a; margin: 2mm 0 0; }
 @media screen {
   body { max-width: 980px; margin: 0 auto; padding: 16px; font-size: 15px; background: #fff; }
   .stat { display: none; }
@@ -489,14 +502,15 @@ dd { margin: .3mm 0 0; }
 <table><thead><tr><th>Time</th><th>Activity</th><th>Set-up</th></tr></thead>
 ${timeline.map((r) => `<tr><td class="num">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('')}
 </table>
+<h3>Who is where</h3>
+<table class="who"><thead><tr><th></th><th>Pitch 1</th><th>Pitch 2</th><th>Pitch 3</th><th>Pitch 4</th></tr></thead>
+${WHO.map((r) => `<tr><th>${r[0]}</th>${r.slice(1).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>
+<p class="note">Pick the 3 movers at the start, so they know they go to Pitch 4 after the first practice.</p>
 <div class="grid2">
 <div><h3>Set out before the players arrive</h3><figure>${overviewSvg()}</figure></div>
 <div>
-<div class="box"><h3>Teams and coaches</h3>
-${ul(['<b>4 teams of 7.</b> Each team keeps its pitch and its coaches all session.', '<b>Pitch 1:</b> Team 1 · C1 + C5', '<b>Pitch 2:</b> Team 2 · C2 + C6', '<b>Pitch 3:</b> Team 3 · C3 + C7', '<b>Pitch 4:</b> Team 4 · C4', 'C1–C4 lead their pitch. C5–C7 help.'])}
-</div>
 <div class="box"><h3>Kit</h3>
-${ul(['8 small goals: 2 on each pitch’s top line', 'About 60 cones', '28 balls: a ball each', 'Bibs for the defenders'])}
+${ul(['8 small goals: 2 per pitch', 'About 50 cones', 'About 20 balls: 1 per lane, then a ball for each attacker in the line', '16 bibs: 4 per pitch, for defenders and games'])}
 </div>
 <div class="box"><h3>Videos</h3>
 Each practice has a short video (link on its card) to send to the coaches on WhatsApp.
