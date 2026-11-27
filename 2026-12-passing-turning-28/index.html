@@ -1,0 +1,266 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Passing and Turning Session</title>
+<style>
+@page { size: A4; margin: 10mm 12mm; }
+* { box-sizing: border-box; }
+body { font: 10pt/1.33 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1c241c; margin: 0; }
+.page { page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+h1 { font-size: 22pt; margin: 0 0 1mm; letter-spacing: -.01em; }
+h2 { font-size: 14pt; margin: 0; display: inline; }
+h3 { font-size: 9.5pt; margin: 4mm 0 1.2mm; text-transform: uppercase; letter-spacing: .05em; color: #2c6b2c; }
+ul, ol { margin: 0; padding-left: 4.6mm; } li { margin-bottom: .6mm; }
+.sub { font-size: 11pt; color: #4a554a; margin-bottom: 4mm; }
+figure { margin: 0; } figure svg { width: 100%; display: block; }
+table { border-collapse: collapse; width: 100%; font-size: 10.5pt; }
+th, td { border: 1px solid #c9d6c5; padding: 1.4mm 2.4mm; text-align: left; }
+thead th { background: #2c6b2c; color: #fff; border-color: #2c6b2c; }
+.num { text-align: right; white-space: nowrap; width: 14mm; }
+.grid2 { display: grid; grid-template-columns: 86mm 1fr; gap: 6mm; align-items: start; }
+.box { border: 1px solid #c9d6c5; border-radius: 1.5mm; padding: 2.6mm 3.4mm; margin-top: 4mm; }
+.box h3:first-child { margin-top: 0; }
+.card { break-inside: avoid; margin-bottom: 3.5mm; }
+.card header { border-bottom: 2px solid #2c6b2c; padding-bottom: 1mm; display: flex; align-items: baseline; gap: 3mm; }
+.when { font-size: 10pt; font-weight: 700; color: #fff; background: #2c6b2c; padding: .5mm 2mm; border-radius: 1mm; white-space: nowrap; }
+.tag { font-size: 9.5pt; color: #4a554a; margin-left: auto; }
+.setup { background: #fff4cf; font-weight: 700; padding: 1.2mm 2.4mm; margin: 1.5mm 0; border-radius: 1mm; }
+.body { display: grid; grid-template-columns: 46mm 1fr; gap: 6mm; align-items: center; }
+dl { margin: 0; }
+dt { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #2c6b2c; margin-top: 1.8mm; }
+dt:first-child { margin-top: 0; }
+dd { margin: .3mm 0 0; }
+.vid { font-family: Menlo, monospace; font-size: 8.5pt; color: #4a554a; }
+.legend { font-size: 8.5pt; color: #4a554a; display: flex; gap: 4.5mm; justify-content: center; align-items: center; margin: 0 0 2.5mm; }
+.legend span { display: inline-flex; align-items: center; gap: 1.2mm; }
+.dot { width: 3mm; height: 3mm; border-radius: 50%; display: inline-block; }
+.sq { background: #1f2a1f; color: #fff; font-style: normal; font-size: 6.5pt; font-weight: 700; padding: .3mm 1mm; border-radius: .7mm; }
+.badge { background: #f2b61b; color: #111; font-style: normal; font-size: 6.5pt; font-weight: 700; width: 3.4mm; height: 3.4mm; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: .2mm solid #1f2a1f; }
+.dash { width: 7mm; border-top: 1.4px dashed #1f2a1f; display: inline-block; }
+.solid { width: 7mm; border-top: 1.6px solid #1f2a1f; display: inline-block; }
+.vid a { color: inherit; }
+@media screen {
+  body { max-width: 980px; margin: 0 auto; padding: 16px; font-size: 15px; background: #fff; }
+  .stat { display: none; }
+  .grid2, .body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .anim svg { width: 100%; height: auto; display: block; border-radius: 8px; cursor: pointer; }
+  .card { margin-bottom: 28px; }
+  .links { margin: -2mm 0 4mm; } .links a { color: #2c6b2c; font-weight: 700; }
+}
+@media screen and (max-width: 720px) {
+  .grid2, .body { grid-template-columns: minmax(0, 1fr); }
+  .legend { flex-wrap: wrap; gap: 8px 14px; }
+  table { font-size: 13px; }
+}
+@media print { .anim, .links { display: none; } }
+</style></head><body>
+
+<section class="page">
+<h1>Passing, receiving and turning</h1>
+<div class="sub">Under 8s · 28 players · 7 coaches · 4 pitches · about an hour · look, turn, play forward</div>
+<div class="links"><a href="../">All sessions</a> · <a href="session-plan.pdf">Download the PDF</a> · tap an animation to pause it</div>
+<h3 style="margin-top:0">The hour</h3>
+<table><thead><tr><th>Time</th><th>Activity</th><th>Set-up</th></tr></thead>
+<tr><td class="num">~5 min</td><td><b>Warm-up</b></td><td>Coach’s choice</td></tr><tr><td class="num">~12 min</td><td><b>1 Pass, Turn, Go</b></td><td>8 lanes of 4 or 3</td></tr><tr><td class="num">~10 min</td><td><b>2 Round the Goal 1 v 1</b></td><td>Teams of 7, own pitch. Swap attackers and defenders halfway</td></tr><tr><td class="num">~10 min</td><td><b>3 Round the Goal 2 v 2</b></td><td>Teams of 7, own pitch. Swap attackers and defenders halfway</td></tr><tr><td class="num">~15 min</td><td><b>Games</b></td><td>Even games</td></tr>
+</table>
+<div class="grid2">
+<div><h3>Set out before the players arrive</h3><figure><svg viewBox="0 0 588 738" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2a1f"/></marker></defs>
+<rect width="588" height="738" fill="#fff"/><rect x="39.0" y="39.0" width="225" height="300" fill="#e3f1dc" stroke="#3d6b3d" stroke-width="1.5"/><rect x="76.5" y="25.5" width="30" height="13.5" fill="#fff" stroke="#111" stroke-width="2"/><rect x="196.5" y="25.5" width="30" height="13.5" fill="#fff" stroke="#111" stroke-width="2"/><path d="M39.0 35.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M264.0 35.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M39.0 335.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M264.0 335.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M84.0 83.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M114.0 83.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M99.0 185.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M84.0 287.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M114.0 287.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M189.0 83.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M219.0 83.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M204.0 185.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M189.0 287.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M219.0 287.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><text x="151.5" y="168.0" font-size="24" fill="#1f2a1f" text-anchor="middle" font-weight="700">Pitch 1</text><text x="151.5" y="204.0" font-size="17" fill="#1f2a1f" text-anchor="middle" font-weight="400">Team 1 (7)</text><text x="151.5" y="237.0" font-size="17" fill="#2c6b2c" text-anchor="middle" font-weight="700">C1 + C5</text><rect x="324.0" y="39.0" width="225" height="300" fill="#e3f1dc" stroke="#3d6b3d" stroke-width="1.5"/><rect x="361.5" y="25.5" width="30" height="13.5" fill="#fff" stroke="#111" stroke-width="2"/><rect x="481.5" y="25.5" width="30" height="13.5" fill="#fff" stroke="#111" stroke-width="2"/><path d="M324.0 35.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M549.0 35.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M324.0 335.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M549.0 335.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M369.0 83.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M399.0 83.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M384.0 185.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M369.0 287.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M399.0 287.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M474.0 83.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M504.0 83.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M489.0 185.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M474.0 287.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M504.0 287.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><text x="436.5" y="168.0" font-size="24" fill="#1f2a1f" text-anchor="middle" font-weight="700">Pitch 2</text><text x="436.5" y="204.0" font-size="17" fill="#1f2a1f" text-anchor="middle" font-weight="400">Team 2 (7)</text><text x="436.5" y="237.0" font-size="17" fill="#2c6b2c" text-anchor="middle" font-weight="700">C2 + C6</text><rect x="39.0" y="399.0" width="225" height="300" fill="#e3f1dc" stroke="#3d6b3d" stroke-width="1.5"/><rect x="76.5" y="385.5" width="30" height="13.5" fill="#fff" stroke="#111" stroke-width="2"/><rect x="196.5" y="385.5" width="30" height="13.5" fill="#fff" stroke="#111" stroke-width="2"/><path d="M39.0 395.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M264.0 395.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M39.0 695.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M264.0 695.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M84.0 443.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M114.0 443.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M99.0 545.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M84.0 647.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M114.0 647.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M189.0 443.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M219.0 443.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M204.0 545.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M189.0 647.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M219.0 647.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><text x="151.5" y="528.0" font-size="24" fill="#1f2a1f" text-anchor="middle" font-weight="700">Pitch 3</text><text x="151.5" y="564.0" font-size="17" fill="#1f2a1f" text-anchor="middle" font-weight="400">Team 3 (7)</text><text x="151.5" y="597.0" font-size="17" fill="#2c6b2c" text-anchor="middle" font-weight="700">C3 + C7</text><rect x="324.0" y="399.0" width="225" height="300" fill="#e3f1dc" stroke="#3d6b3d" stroke-width="1.5"/><rect x="361.5" y="385.5" width="30" height="13.5" fill="#fff" stroke="#111" stroke-width="2"/><rect x="481.5" y="385.5" width="30" height="13.5" fill="#fff" stroke="#111" stroke-width="2"/><path d="M324.0 395.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M549.0 395.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M324.0 695.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M549.0 695.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M369.0 443.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M399.0 443.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M384.0 545.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M369.0 647.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M399.0 647.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M474.0 443.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M504.0 443.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M489.0 545.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M474.0 647.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M504.0 647.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><text x="436.5" y="528.0" font-size="24" fill="#1f2a1f" text-anchor="middle" font-weight="700">Pitch 4</text><text x="436.5" y="564.0" font-size="17" fill="#1f2a1f" text-anchor="middle" font-weight="400">Team 4 (7)</text><text x="436.5" y="597.0" font-size="17" fill="#2c6b2c" text-anchor="middle" font-weight="700">C4</text><text x="151.5" y="367.5" font-size="10" fill="#1f2a1f" text-anchor="middle" font-weight="400">15 × 20 m each</text></svg></figure></div>
+<div>
+<div class="box"><h3>Teams and coaches</h3>
+<ul><li><b>4 teams of 7.</b> Each team keeps its pitch and its coaches all session.</li><li><b>Pitch 1:</b> Team 1 · C1 + C5</li><li><b>Pitch 2:</b> Team 2 · C2 + C6</li><li><b>Pitch 3:</b> Team 3 · C3 + C7</li><li><b>Pitch 4:</b> Team 4 · C4</li><li>C1–C4 lead their pitch. C5–C7 help.</li></ul>
+</div>
+<div class="box"><h3>Kit</h3>
+<ul><li>8 small goals: 2 on each pitch’s top line</li><li>About 60 cones</li><li>28 balls: a ball each</li><li>Bibs for the defenders</li></ul>
+</div>
+<div class="box"><h3>Videos</h3>
+Each practice has a short video (link on its card) to send to the coaches on WhatsApp.
+</div>
+</div></div>
+</section>
+
+<section class="page"><div class="legend"><span><i class="dot" style="background:#d63a3a"></i> team</span><span><i class="dot" style="background:#f2b61b"></i> defender / bibs</span><span><i class="sq">C1</i> coach</span><span><i class="badge">1</i> step</span><span><i class="dash"></i> pass</span><span><i class="solid"></i> run</span><span>〰 dribble</span></div><article class="card">
+<header><span class="when">~12 min</span><h2>1 Pass, Turn, Go</h2><span class="tag">Unopposed</span></header>
+<div class="setup">8 lanes: four lanes of 4, four lanes of 3 · a coach per lane</div>
+<div class="body"><figure><div class="anim" data-sc="0" title="Tap to pause"></div><div class="stat"><svg viewBox="0 0 303 378" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2a1f"/></marker></defs>
+<rect width="303" height="378" fill="#fff"/><rect x="39.0" y="39.0" width="225" height="300" fill="#e3f1dc" stroke="#3d6b3d" stroke-width="1.5"/><rect x="76.5" y="25.5" width="30" height="13.5" fill="#fff" stroke="#111" stroke-width="2"/><rect x="196.5" y="25.5" width="30" height="13.5" fill="#fff" stroke="#111" stroke-width="2"/><path d="M39.0 35.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M264.0 35.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M39.0 335.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M264.0 335.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M84.0 83.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M114.0 83.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M99.0 185.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M84.0 287.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M114.0 287.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M189.0 83.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M219.0 83.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M204.0 185.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M189.0 287.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M219.0 287.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M99.0 283.5L99.0 192.8" fill="none" stroke="#1f2a1f" stroke-width="1.4" marker-end="url(#ah)"/><path d="M99.0 300.0L99.0 294.8" fill="none" stroke="#1f2a1f" stroke-width="1.4" marker-end="url(#ah)"/><path d="M99.0 189.0L99.0 191.3" fill="none" stroke="#1f2a1f" stroke-width="1.4" marker-end="url(#ah)"/><path d="M105.7 191.6L108.9 193.0L110.6 189.6L109.5 187.6L106.2 186.4L103.2 185.0L102.9 182.7L104.9 179.7L106.4 176.8L106.5 177.4L105.4 175.0L102.7 172.4L101.4 169.9L103.1 167.9L106.4 166.0L108.3 164.0L107.2 161.6L104.5 159.0L103.2 156.5L104.9 154.5L108.2 152.7L110.0 150.6L109.0 148.2L106.3 145.6L105.0 143.1L106.7 141.1L109.9 139.3L111.8 137.3L110.7 134.8L108.1 132.2L106.8 129.8L108.5 127.7L111.7 125.9L113.6 123.9L112.5 121.5L109.8 118.8L108.6 116.4L110.2 114.3L113.5 112.5L115.4 110.5L114.3 108.1L111.6 105.4L110.3 103.0L112.0 101.0L115.3 99.1L117.2 97.1L116.1 94.7L113.4 92.1L115.0 90.7" fill="none" stroke="#1f2a1f" stroke-width="1.4" marker-end="url(#ah)"/><path d="M204.0 283.5L204.0 192.8" fill="none" stroke="#1f2a1f" stroke-width="1.4" marker-end="url(#ah)"/><path d="M204.0 189.0L204.0 191.3" fill="none" stroke="#1f2a1f" stroke-width="1.4" marker-end="url(#ah)"/><path d="M210.7 191.6L213.9 193.0L215.6 189.6L214.5 187.6L211.2 186.4L208.2 185.0L207.9 182.7L209.9 179.7L211.4 176.8L211.5 177.4L210.4 175.0L207.7 172.4L206.4 169.9L208.1 167.9L211.4 166.0L213.3 164.0L212.2 161.6L209.5 159.0L208.2 156.5L209.9 154.5L213.2 152.7L215.0 150.6L214.0 148.2L211.3 145.6L210.0 143.1L211.7 141.1L214.9 139.3L216.8 137.3L215.7 134.8L213.1 132.2L211.8 129.8L213.5 127.7L216.7 125.9L218.6 123.9L217.5 121.5L214.8 118.8L213.6 116.4L215.2 114.3L218.5 112.5L220.4 110.5L219.3 108.1L216.6 105.4L215.3 103.0L217.0 101.0L220.3 99.1L222.2 97.1L221.1 94.7L218.4 92.1L220.0 90.7" fill="none" stroke="#1f2a1f" stroke-width="1.4" marker-end="url(#ah)"/><path d="M99.2 281.3L105.3 199.8" stroke="#1f2a1f" stroke-width="1.3" stroke-dasharray="5 4" fill="none" marker-end="url(#ah)"/><path d="M204.2 281.3L210.3 199.8" stroke="#1f2a1f" stroke-width="1.3" stroke-dasharray="5 4" fill="none" marker-end="url(#ah)"/><rect x="51.0" y="181.0" width="18" height="16" rx="3" fill="#1f2a1f"/><text x="60.0" y="192.5" font-size="9" fill="#fff" text-anchor="middle" font-weight="700">C1</text><rect x="234.0" y="181.0" width="18" height="16" rx="3" fill="#1f2a1f"/><text x="243.0" y="192.5" font-size="9" fill="#fff" text-anchor="middle" font-weight="700">C5</text><circle cx="99.0" cy="291.0" r="6.5" fill="#d63a3a" stroke="#fff" stroke-width="1.2"/><text x="99.0" y="294.0" font-size="8" fill="#fff" text-anchor="middle" font-weight="700">P</text><circle cx="99.0" cy="307.5" r="6.5" fill="#d63a3a" stroke="#fff" stroke-width="1.2"/><circle cx="99.0" cy="87.0" r="6.5" fill="#d63a3a" stroke="#fff" stroke-width="1.2"/><circle cx="99.0" cy="189.0" r="6.5" fill="#d63a3a" stroke="#fff" stroke-width="1.2"/><text x="99.0" y="192.0" font-size="8" fill="#fff" text-anchor="middle" font-weight="700">M</text><circle cx="204.0" cy="291.0" r="6.5" fill="#d63a3a" stroke="#fff" stroke-width="1.2"/><text x="204.0" y="294.0" font-size="8" fill="#fff" text-anchor="middle" font-weight="700">P</text><circle cx="204.0" cy="87.0" r="6.5" fill="#d63a3a" stroke="#fff" stroke-width="1.2"/><circle cx="204.0" cy="189.0" r="6.5" fill="#d63a3a" stroke="#fff" stroke-width="1.2"/><text x="204.0" y="192.0" font-size="8" fill="#fff" text-anchor="middle" font-weight="700">M</text><circle cx="99.0" cy="284.3" r="3" fill="#fff" stroke="#111" stroke-width="1.2"/><circle cx="204.0" cy="284.3" r="3" fill="#fff" stroke="#111" stroke-width="1.2"/><circle cx="112.5" cy="240.0" r="6.5" fill="#f2b61b" stroke="#1f2a1f" stroke-width=".8"/><text x="112.5" y="243.0" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111">4</text><circle cx="118.6" cy="179.5" r="6.5" fill="#f2b61b" stroke="#1f2a1f" stroke-width=".8"/><text x="118.6" y="182.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111">2</text><circle cx="122.9" cy="133.8" r="6.5" fill="#f2b61b" stroke="#1f2a1f" stroke-width=".8"/><text x="122.9" y="136.8" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111">3</text><circle cx="217.5" cy="240.0" r="6.5" fill="#f2b61b" stroke="#1f2a1f" stroke-width=".8"/><text x="217.5" y="243.0" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111">4</text><circle cx="223.6" cy="179.5" r="6.5" fill="#f2b61b" stroke="#1f2a1f" stroke-width=".8"/><text x="223.6" y="182.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111">2</text><circle cx="227.9" cy="133.8" r="6.5" fill="#f2b61b" stroke="#1f2a1f" stroke-width=".8"/><text x="227.9" y="136.8" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111">3</text><circle cx="115.8" cy="240.4" r="6.5" fill="#f2b61b" stroke="#1f2a1f" stroke-width=".8"/><text x="115.8" y="243.4" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111">1</text><circle cx="220.8" cy="240.4" r="6.5" fill="#f2b61b" stroke="#1f2a1f" stroke-width=".8"/><text x="220.8" y="243.4" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111">1</text></svg></div></figure>
+<dl>
+<dt>What happens</dt><dd><ol><li>Pass into the middle player.</li><li>They turn: inside, outside, or let it run.</li><li>Dribble to the far end.</li><li>Passer jogs into the middle. Keep it going.</li></ol></dd>
+<dt>Groups</dt><dd>Lane of 4: 2 at one end, 1 in the middle, 1 at the other end. Lane of 3: 1, 1, 1.</dd>
+<dt>Coaches</dt><dd>C1–C4 take the lane of 4. C5–C7 take the lane of 3. Pitch 4: C4 stands between both lanes.</dd>
+<dt>Then</dt><dd>Drinks. Lane cones off, team back together.</dd>
+<dt>Video</dt><dd class="vid"><a href="videos/1-pass-turn-go.mp4">videos/1-pass-turn-go.mp4</a></dd>
+</dl></div></article>
+<article class="card">
+<header><span class="when">~10 min</span><h2>2 Round the Goal 1 v 1</h2><span class="tag">Matched up 1 v 1</span></header>
+<div class="setup">4 pitches · 7 per pitch · half attack, half defend · swap after 5 min</div>
+<div class="body"><figure><div class="anim" data-sc="1" title="Tap to pause"></div><div class="stat"><svg viewBox="0 0 303 378" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2a1f"/></marker></defs>
+<rect width="303" height="378" fill="#fff"/><rect x="39.0" y="39.0" width="225" height="300" fill="#e3f1dc" stroke="#3d6b3d" stroke-width="1.5"/><rect x="76.5" y="25.5" width="30" height="13.5" fill="#fff" stroke="#111" stroke-width="2"/><rect x="196.5" y="25.5" width="30" height="13.5" fill="#fff" stroke="#111" stroke-width="2"/><path d="M39.0 35.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M264.0 35.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M39.0 335.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M264.0 335.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M151.5 151.5L151.5 159.0L151.5 160.5" fill="none" stroke="#1f2a1f" stroke-width="1.4" marker-end="url(#ah)"/><path d="M146.2 155.2L146.4 151.8L146.6 151.6L144.5 150.2L140.8 149.6L138.2 148.5L138.1 146.0L139.6 142.6L140.1 139.7L138.0 138.3L134.4 137.8L131.7 136.6L131.6 134.1L133.2 130.7L133.7 127.9L131.6 126.5L127.9 125.9L125.2 124.8L125.2 122.3L126.7 118.9L127.2 116.0L125.1 114.6L121.4 114.1L118.8 112.9L118.7 110.4L120.2 107.0L120.8 104.2L118.7 102.8L115.0 102.2L112.3 101.1L112.2 98.6L113.8 95.2L114.3 92.3L112.2 90.9L109.8 90.3" fill="none" stroke="#1f2a1f" stroke-width="1.4" marker-end="url(#ah)"/><path d="M156.8 42.7L183.0 16.5L228.0 15.0L234.0 48.0L140.0 85.6" fill="none" stroke="#1f2a1f" stroke-width="1.4" marker-end="url(#ah)"/><path d="M151.3 254.3L146.0 162.3" stroke="#1f2a1f" stroke-width="1.3" stroke-dasharray="5 4" fill="none" marker-end="url(#ah)"/><path d="M104.0 78.2L92.9 36.6" stroke="#1f2a1f" stroke-width="1.3" stroke-dasharray="5 4" fill="none" marker-end="url(#ah)"/><rect x="9.0" y="181.0" width="18" height="16" rx="3" fill="#1f2a1f"/><text x="18.0" y="192.5" font-size="9" fill="#fff" text-anchor="middle" font-weight="700">C1</text><rect x="276.0" y="181.0" width="18" height="16" rx="3" fill="#1f2a1f"/><text x="285.0" y="192.5" font-size="9" fill="#fff" text-anchor="middle" font-weight="700">C5</text><circle cx="151.5" cy="264.0" r="6.5" fill="#d63a3a" stroke="#fff" stroke-width="1.2"/><text x="151.5" y="267.0" font-size="8" fill="#fff" text-anchor="middle" font-weight="700">S</text><circle cx="151.5" cy="151.5" r="6.5" fill="#d63a3a" stroke="#fff" stroke-width="1.2"/><text x="151.5" y="154.5" font-size="8" fill="#fff" text-anchor="middle" font-weight="700">R</text><circle cx="151.5" cy="48.0" r="6.5" fill="#f2b61b" stroke="#fff" stroke-width="1.2"/><text x="151.5" y="51.0" font-size="8" fill="#111" text-anchor="middle" font-weight="700">D</text><circle cx="151.5" cy="285.0" r="6.5" fill="#d63a3a" stroke="#fff" stroke-width="1.2"/><circle cx="151.5" cy="301.5" r="6.5" fill="#d63a3a" stroke="#fff" stroke-width="1.2"/><circle cx="138.0" cy="0.0" r="6.5" fill="#f2b61b" stroke="#fff" stroke-width="1.2"/><circle cx="165.0" cy="0.0" r="6.5" fill="#f2b61b" stroke="#fff" stroke-width="1.2"/><circle cx="151.5" cy="257.3" r="3" fill="#fff" stroke="#111" stroke-width="1.2"/><circle cx="151.5" cy="278.3" r="3" fill="#fff" stroke="#111" stroke-width="1.2"/><circle cx="151.5" cy="294.8" r="3" fill="#fff" stroke="#111" stroke-width="1.2"/><circle cx="157.3" cy="147.2" r="6.5" fill="#f2b61b" stroke="#1f2a1f" stroke-width=".8"/><text x="157.3" y="150.2" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111">3</text><circle cx="205.9" cy="29.2" r="6.5" fill="#f2b61b" stroke="#1f2a1f" stroke-width=".8"/><text x="205.9" y="32.2" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111">2</text><circle cx="162.1" cy="206.4" r="6.5" fill="#f2b61b" stroke="#1f2a1f" stroke-width=".8"/><text x="162.1" y="209.4" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111">1</text><circle cx="111.2" cy="52.8" r="6.5" fill="#f2b61b" stroke="#1f2a1f" stroke-width=".8"/><text x="111.2" y="55.8" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111">4</text></svg></div></figure>
+<dl>
+<dt>What happens</dt><dd><ol><li>Server passes in to the receiver.</li><li>Defender runs round a goal: their choice.</li><li>Receiver looks over the shoulder and turns away.</li><li>Score in the other goal.</li></ol></dd>
+<dt>Groups</dt><dd>Attackers (3–4) line up behind the server, a ball each: server → receiver → back of the line. Defenders (3–4) wait behind the goals and take turns. Swap after about 5 minutes.</dd>
+<dt>Coaches</dt><dd>Same coaches, same pitch.</dd>
+<dt>Then</dt><dd>Drinks. Same set-up, defenders go in twos.</dd>
+<dt>Video</dt><dd class="vid"><a href="videos/2-round-the-goal-1v1.mp4">videos/2-round-the-goal-1v1.mp4</a></dd>
+</dl></div></article>
+<article class="card">
+<header><span class="when">~10 min</span><h2>3 Round the Goal 2 v 2</h2><span class="tag">Matched up 2 v 2</span></header>
+<div class="setup">4 pitches · 7 per pitch · half attack, half defend · swap after 5 min</div>
+<div class="body"><figure><div class="anim" data-sc="2" title="Tap to pause"></div><div class="stat"><svg viewBox="0 0 303 378" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f2a1f"/></marker></defs>
+<rect width="303" height="378" fill="#fff"/><rect x="39.0" y="39.0" width="225" height="300" fill="#e3f1dc" stroke="#3d6b3d" stroke-width="1.5"/><rect x="76.5" y="25.5" width="30" height="13.5" fill="#fff" stroke="#111" stroke-width="2"/><rect x="196.5" y="25.5" width="30" height="13.5" fill="#fff" stroke="#111" stroke-width="2"/><path d="M39.0 35.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M264.0 35.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M39.0 335.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M264.0 335.0l4 7h-8z" fill="#f07a1a" stroke="#7a3d08" stroke-width=".5"/><path d="M147.9 257.4L76.8 126.3" fill="none" stroke="#1f2a1f" stroke-width="1.4" marker-end="url(#ah)"/><path d="M151.5 151.5L151.5 159.0L151.5 160.5" fill="none" stroke="#1f2a1f" stroke-width="1.4" marker-end="url(#ah)"/><path d="M145.7 155.7L145.7 152.3L144.9 151.6L141.7 150.9L138.2 150.3L136.7 148.5L137.7 145.4L138.9 142.1L138.2 139.9L135.0 139.2L131.4 138.6L130.0 136.8L130.9 133.7L132.2 130.4L131.4 128.2L128.2 127.5L124.7 126.9L123.2 125.2L124.2 122.0L125.4 118.7L124.7 116.5L121.9 117.2" fill="none" stroke="#1f2a1f" stroke-width="1.4" marker-end="url(#ah)"/><path d="M149.8 43.3L183.0 16.5L228.0 15.0L234.0 48.0L117.5 88.8" fill="none" stroke="#1f2a1f" stroke-width="1.4" marker-end="url(#ah)"/><path d="M163.4 41.9L186.0 10.5L232.5 9.0L240.0 48.0L184.2 103.8" fill="none" stroke="#1f2a1f" stroke-width="1.4" marker-end="url(#ah)"/><path d="M151.3 254.3L145.9 162.5" stroke="#1f2a1f" stroke-width="1.3" stroke-dasharray="5 4" fill="none" marker-end="url(#ah)"/><path d="M113.7 108.7L76.9 116.0" stroke="#1f2a1f" stroke-width="1.3" stroke-dasharray="5 4" fill="none" marker-end="url(#ah)"/><path d="M72.4 114.1L88.9 36.6" stroke="#1f2a1f" stroke-width="1.3" stroke-dasharray="5 4" fill="none" marker-end="url(#ah)"/><rect x="9.0" y="181.0" width="18" height="16" rx="3" fill="#1f2a1f"/><text x="18.0" y="192.5" font-size="9" fill="#fff" text-anchor="middle" font-weight="700">C1</text><rect x="276.0" y="181.0" width="18" height="16" rx="3" fill="#1f2a1f"/><text x="285.0" y="192.5" font-size="9" fill="#fff" text-anchor="middle" font-weight="700">C5</text><circle cx="151.5" cy="264.0" r="6.5" fill="#d63a3a" stroke="#fff" stroke-width="1.2"/><text x="151.5" y="267.0" font-size="8" fill="#fff" text-anchor="middle" font-weight="700">S</text><circle cx="151.5" cy="151.5" r="6.5" fill="#d63a3a" stroke="#fff" stroke-width="1.2"/><text x="151.5" y="154.5" font-size="8" fill="#fff" text-anchor="middle" font-weight="700">R</text><circle cx="144.0" cy="48.0" r="6.5" fill="#f2b61b" stroke="#fff" stroke-width="1.2"/><text x="144.0" y="51.0" font-size="8" fill="#111" text-anchor="middle" font-weight="700">D</text><circle cx="159.0" cy="48.0" r="6.5" fill="#f2b61b" stroke="#fff" stroke-width="1.2"/><text x="159.0" y="51.0" font-size="8" fill="#111" text-anchor="middle" font-weight="700">D</text><circle cx="151.5" cy="285.0" r="6.5" fill="#d63a3a" stroke="#fff" stroke-width="1.2"/><circle cx="151.5" cy="301.5" r="6.5" fill="#d63a3a" stroke="#fff" stroke-width="1.2"/><circle cx="151.5" cy="0.0" r="6.5" fill="#f2b61b" stroke="#fff" stroke-width="1.2"/><circle cx="151.5" cy="257.3" r="3" fill="#fff" stroke="#111" stroke-width="1.2"/><circle cx="151.5" cy="278.3" r="3" fill="#fff" stroke="#111" stroke-width="1.2"/><circle cx="151.5" cy="294.8" r="3" fill="#fff" stroke="#111" stroke-width="1.2"/><circle cx="155.6" cy="146.4" r="6.5" fill="#f2b61b" stroke="#1f2a1f" stroke-width=".8"/><text x="155.6" y="149.4" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111">3</text><circle cx="205.9" cy="29.2" r="6.5" fill="#f2b61b" stroke="#1f2a1f" stroke-width=".8"/><text x="205.9" y="32.2" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111">2</text><circle cx="162.0" cy="206.4" r="6.5" fill="#f2b61b" stroke="#1f2a1f" stroke-width=".8"/><text x="162.0" y="209.4" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111">1</text><circle cx="91.6" cy="99.4" r="6.5" fill="#f2b61b" stroke="#1f2a1f" stroke-width=".8"/><text x="91.6" y="102.4" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111">4</text><circle cx="94.1" cy="77.1" r="6.5" fill="#f2b61b" stroke="#1f2a1f" stroke-width=".8"/><text x="94.1" y="80.1" font-size="8.5" font-weight="700" text-anchor="middle" fill="#111">5</text></svg></div></figure>
+<dl>
+<dt>What happens</dt><dd><ol><li>Server passes in, then joins in.</li><li>Both defenders run round the same goal.</li><li>Receiver looks and turns away from them.</li><li>2 v 2: use your team-mate.</li><li>Score in either goal.</li></ol></dd>
+<dt>Groups</dt><dd>Attackers go in pairs from the line (server and receiver). Defenders go in pairs from behind the goals. Swap after about 5 minutes.</dd>
+<dt>Coaches</dt><dd>Same coaches, same pitch.</dd>
+<dt>Then</dt><dd>Drinks, then even games for the last 15 minutes.</dd>
+<dt>Video</dt><dd class="vid"><a href="videos/3-round-the-goal-2v2.mp4">videos/3-round-the-goal-2v2.mp4</a></dd>
+</dl></div></article></section>
+<script>
+const E = (function engine() {
+  const COL = { red: '#d63a3a', yellow: '#f2b61b', coach: '#263238', cone: '#f07a1a' };
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const ease = (u) => { u = Math.max(0, Math.min(1, u)); return 0.5 * u + 0.5 * u * u * (3 - 2 * u); };
+  const isAt = (k) => typeof k[1] === 'string';
+
+  function prepScene(sc) {
+    sc.total = 0;
+    sc.reps.forEach((r) => { r.byId = {}; r.actors.forEach((a) => { r.byId[a.id] = a; }); r.look = r.look || []; sc.total += r.dur; });
+    return sc;
+  }
+  function actorPos(a, t) {
+    const k = a.path;
+    if (t <= k[0][0]) return [k[0][1], k[0][2]];
+    for (let i = 1; i < k.length; i++) if (t <= k[i][0]) {
+      const p = k[i - 1], q = k[i], u = ease((t - p[0]) / ((q[0] - p[0]) || 1));
+      return [lerp(p[1], q[1], u), lerp(p[2], q[2], u)];
+    }
+    const l = k[k.length - 1]; return [l[1], l[2]];
+  }
+  function facing(a, t) {
+    for (let b = 0; b < 1.5; b += 0.1) {
+      const p = actorPos(a, t - b - 0.05), q = actorPos(a, t - b + 0.05);
+      const dx = q[0] - p[0], dy = q[1] - p[1], m = Math.hypot(dx, dy);
+      if (m > 0.01) return [dx / m, dy / m];
+    }
+    return a.face || [0, -1];
+  }
+  function attach(rep, id, t) { const a = rep.byId[id], p = actorPos(a, t), f = facing(a, t); return [p[0] + f[0] * 0.45, p[1] + f[1] * 0.45]; }
+  const kfPos = (rep, k, t) => (isAt(k) ? attach(rep, k[1], t) : [k[1], k[2]]);
+  function ballPos(rep, b, t) {
+    if (t <= b[0][0]) return kfPos(rep, b[0], t);
+    for (let i = 1; i < b.length; i++) if (t <= b[i][0]) {
+      const p = b[i - 1], q = b[i];
+      if (isAt(p) && isAt(q) && p[1] === q[1]) return attach(rep, p[1], t);
+      let u = (t - p[0]) / ((q[0] - p[0]) || 1); u = 1 - (1 - u) * (1 - u);
+      const A = kfPos(rep, p, p[0]), B = kfPos(rep, q, q[0]);
+      return [lerp(A[0], B[0], u), lerp(A[1], B[1], u)];
+    }
+    return kfPos(rep, b[b.length - 1], t);
+  }
+  function owners(rep, t) {
+    const s = {};
+    rep.balls.forEach((b) => {
+      const l = b[b.length - 1];
+      if (t > l[0]) { if (isAt(l)) s[l[1]] = 1; return; }
+      for (let i = 1; i < b.length; i++) if (t <= b[i][0]) { const p = b[i - 1], q = b[i]; if (isAt(p) && isAt(q) && p[1] === q[1]) s[p[1]] = 1; break; }
+    });
+    return s;
+  }
+  function locate(sc, T) {
+    let t = ((T % sc.total) + sc.total) % sc.total;
+    for (const r of sc.reps) { if (t < r.dur) return [r, t]; t -= r.dur; }
+    return [sc.reps[0], 0];
+  }
+
+  // ---- pseudo-3D camera behind the bottom end, looking up the pitch
+  const VW = 1080, VH = 1080, ZN = 40, F = 1990, K = 83580, YN = 1020;
+  function P(sc, x, y, h) {
+    const z = (sc.h + 2.5 - y) + ZN, s = F / z;
+    return [VW / 2 + (x - sc.w / 2) * s, YN + K * (1 / z - 1 / ZN) - (h || 0) * s, s];
+  }
+  const pts = (a) => a.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const f1 = (v) => v.toFixed(1);
+
+  function person(X, Y, s0, col, label, coach) {
+    const s = s0 * 1.15;                       // figures drawn a touch larger than life so they read on a phone
+    let g = `<ellipse cx="${f1(X)}" cy="${f1(Y)}" rx="${f1(0.38 * s)}" ry="${f1(0.13 * s)}" fill="rgba(0,0,0,.3)"/>`;
+    g += `<rect x="${f1(X - 0.2 * s)}" y="${f1(Y - 0.5 * s)}" width="${f1(0.15 * s)}" height="${f1(0.5 * s)}" rx="${f1(0.05 * s)}" fill="#1b1b1b"/>`;
+    g += `<rect x="${f1(X + 0.05 * s)}" y="${f1(Y - 0.5 * s)}" width="${f1(0.15 * s)}" height="${f1(0.5 * s)}" rx="${f1(0.05 * s)}" fill="#1b1b1b"/>`;
+    g += `<rect x="${f1(X - 0.25 * s)}" y="${f1(Y - 0.66 * s)}" width="${f1(0.5 * s)}" height="${f1(0.22 * s)}" rx="${f1(0.06 * s)}" fill="${coach ? '#111' : '#f4f4f4'}"/>`;
+    g += `<rect x="${f1(X - 0.28 * s)}" y="${f1(Y - 1.12 * s)}" width="${f1(0.56 * s)}" height="${f1(0.52 * s)}" rx="${f1(0.15 * s)}" fill="${col}" stroke="rgba(0,0,0,.35)" stroke-width="${f1(0.03 * s)}"/>`;
+    g += `<circle cx="${f1(X)}" cy="${f1(Y - 1.29 * s)}" r="${f1(0.17 * s)}" fill="#e6bf9c"/>`;
+    if (label) {
+      const L = Math.max(0.4 * s, 21), w = (label.length * 0.66 + 0.8) * L, hh = L * 1.3, cy = Y - 1.55 * s - hh / 2;
+      g += `<rect x="${f1(X - w / 2)}" y="${f1(cy - hh / 2)}" width="${f1(w)}" height="${f1(hh)}" rx="${f1(hh / 2)}" fill="${coach ? COL.yellow : 'rgba(0,0,0,.66)'}"/>`;
+      g += `<text x="${f1(X)}" y="${f1(cy + L * 0.36)}" font-size="${f1(L)}" font-weight="700" text-anchor="middle" fill="${coach ? '#111' : '#fff'}">${label}</text>`;
+    }
+    return g;
+  }
+  function goal3d(sc, x, y, dir) {
+    const d = dir * 0.9, p = (xx, yy, h) => P(sc, xx, yy, h);
+    const FL0 = p(x - 1, y, 0), FR0 = p(x + 1, y, 0), FL1 = p(x - 1, y, 0.9), FR1 = p(x + 1, y, 0.9);
+    const BL0 = p(x - 1, y + d, 0), BR0 = p(x + 1, y + d, 0), BL1 = p(x - 1, y + d, 0.5), BR1 = p(x + 1, y + d, 0.5);
+    const net = 'fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.55)" stroke-width="1"';
+    const w = f1(0.09 * FL0[2]);
+    return `<polygon points="${pts([BL0, BR0, BR1, BL1])}" ${net}/><polygon points="${pts([FL0, FL1, BL1, BL0])}" ${net}/><polygon points="${pts([FR0, FR1, BR1, BR0])}" ${net}/><polygon points="${pts([FL1, FR1, BR1, BL1])}" ${net}/>`
+      + `<polyline points="${pts([FL0, FL1, FR1, FR0])}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linejoin="round"/>`;
+  }
+
+  function render3d(sc, T) {
+    const [rep, t] = locate(sc, T);
+    const fade = Math.max(0, Math.min(1, t / 0.3, (rep.dur - t) / 0.3));
+    let g = `<rect width="${VW}" height="${VH}" fill="#1f4a25"/>`;
+    for (let i = 0; ; i++) {
+      const y1 = -6 + i * 2.5, y2 = y1 + 2.5; if (y1 > sc.h + 3) break;
+      g += `<polygon points="${pts([P(sc, -24, y1), P(sc, sc.w + 24, y1), P(sc, sc.w + 24, y2), P(sc, -24, y2)])}" fill="${i % 2 ? '#3b8235' : '#428e3b'}"/>`;
+    }
+    g += `<polygon points="${pts([P(sc, 0, 0), P(sc, sc.w, 0), P(sc, sc.w, sc.h), P(sc, 0, sc.h)])}" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3"/>`;
+    // vision wedge while a player scans over the shoulder
+    let ground = '';
+    rep.look.forEach(([t1, t2, id]) => {
+      if (t < t1 || t > t2) return;
+      const u = (t - t1) / (t2 - t1), ang = -Math.PI / 2 + Math.sin(u * Math.PI * 2) * 0.8, a = actorPos(rep.byId[id], t);
+      const e = (da) => P(sc, a[0] + Math.cos(ang + da) * 6, a[1] + Math.sin(ang + da) * 6);
+      ground += `<polygon points="${pts([P(sc, a[0], a[1]), e(-0.3), e(0.3)])}" fill="rgba(255,226,90,.35)"/>`;
+    });
+    g += `<g opacity="${f1(fade)}">${ground}</g>`;
+
+    const items = [];
+    (sc.cones || []).forEach(([x, y]) => {
+      const [X, Y, s] = P(sc, x, y);
+      items.push([y, `<path d="M${f1(X - 0.17 * s)} ${f1(Y)}L${f1(X)} ${f1(Y - 0.36 * s)}L${f1(X + 0.17 * s)} ${f1(Y)}Z" fill="${COL.cone}" stroke="#8a4510" stroke-width="1"/>`]);
+    });
+    (sc.goals || []).forEach(([x, y, d]) => items.push([y, goal3d(sc, x, y, d)]));
+    (sc.coaches || []).forEach(([x, y, n]) => { const [X, Y, s] = P(sc, x, y); items.push([y, person(X, Y, s, COL.coach, 'C' + n, true)]); });
+    rep.actors.forEach((a) => {
+      const [x, y] = actorPos(a, t), [X, Y, s] = P(sc, x, y);
+      items.push([y, `<g opacity="${f1(fade)}">${person(X, Y, s, a.col || COL.red, a.label)}</g>`]);
+    });
+    rep.balls.forEach((b) => {
+      const [x, y] = ballPos(rep, b, t), [X, Y, s] = P(sc, x, y);
+      items.push([y + 0.01, `<g opacity="${f1(fade)}"><ellipse cx="${f1(X)}" cy="${f1(Y)}" rx="${f1(0.22 * s)}" ry="${f1(0.08 * s)}" fill="rgba(0,0,0,.3)"/><circle cx="${f1(X)}" cy="${f1(Y - 0.2 * s)}" r="${f1(0.2 * s)}" fill="#fff" stroke="#222" stroke-width="${f1(0.04 * s)}"/></g>`]);
+    });
+    items.sort((p, q) => p[0] - q[0]).forEach((i) => { g += i[1]; });
+
+    // overlays: title bar and step caption
+    g += `<rect width="${VW}" height="150" fill="rgba(10,26,12,.84)"/><text x="48" y="74" font-size="46" font-weight="700" fill="#fff">${sc.title}</text><text x="48" y="120" font-size="28" fill="#cfe3cc">${sc.sub}</text>`;
+    let st = null; rep.steps.forEach((s) => { if (s[0] <= t) st = s; });
+    if (st) {
+      g += `<rect y="${VH - 118}" width="${VW}" height="118" fill="rgba(10,26,12,.86)"/>`;
+      if (st[1] != null) g += `<circle cx="88" cy="${VH - 59}" r="34" fill="${COL.yellow}"/><text x="88" y="${VH - 46}" font-size="36" font-weight="700" text-anchor="middle" fill="#111">${st[1]}</text>`;
+      g += `<text x="${st[1] != null ? 146 : 48}" y="${VH - 47}" font-size="35" font-weight="600" fill="#fff">${st[2]}</text>`;
+    }
+    return `<svg viewBox="0 0 ${VW} ${VH}" width="${VW}" height="${VH}" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif">${g}</svg>`;
+  }
+  return { prepScene, actorPos, ballPos, owners, kfPos, isAt, render3d, COL };
+})();
+const SC = [{"file":"1-pass-turn-go","title":"1 · Pass, Turn, Go","sub":"Lane of 4 and lane of 3 on each pitch · a coach per lane","w":15,"h":20,"goals":[[3.5,0,-1],[11.5,0,-1]],"cones":[[0,0],[15,0],[0,20],[15,20],[3,3.2],[5,3.2],[4,10],[3,16.8],[5,16.8],[10,3.2],[12,3.2],[11,10],[10,16.8],[12,16.8]],"coaches":[[1.4,10,1],[13.6,10,5]],"reps":[{"dur":5.8,"actors":[{"id":"a","label":"P","face":[0,-1],"path":[[0,4,16.8],[0.5,4,16.8],[2.7,4,10,4]]},{"id":"b","face":[0,-1],"path":[[0,4,17.900000000000002],[1.2,4,17.900000000000002],[2.2,4,16.8]]},{"id":"d","face":[0,1],"path":[[0,4,3.2]]},{"id":"c","label":"M","face":[0,1],"path":[[0,4,10],[0.6,4,10],[1.1,4,10.4],[1.4500000000000002,4.6,10.1],[1.9000000000000001,4.3,9.2,2],[4.4,5.1,3.2,3]]},{"id":"e","label":"P","face":[0,-1],"path":[[0,11,16.8],[1.1,11,16.8],[3.3000000000000003,11,10,4]]},{"id":"g","face":[0,1],"path":[[0,11,3.2]]},{"id":"f","label":"M","face":[0,1],"path":[[0,11,10],[1.2,11,10],[1.7000000000000002,11,10.4],[2.0500000000000003,11.6,10.1],[2.5,11.3,9.2,2],[5,12.1,3.2,3]]}],"balls":[[[0,"a"],[1.1,"c",1],[4.4,"c"]],[[0,"e"],[1.7000000000000002,"f",1],[5,"f"]]],"steps":[[0,1,"Pass into the middle player"],[1,2,"Turn with the inside of the foot"],[2,3,"Dribble to the other end"],[3,4,"Passer jogs into the middle"]]},{"dur":5.8,"actors":[{"id":"d","label":"P","face":[0,1],"path":[[0,4,3.2],[0.5,4,3.2],[2.7,4,10,4]]},{"id":"c","face":[0,1],"path":[[0,4,2.1],[1.2,4,2.1],[2.2,4,3.2]]},{"id":"b","face":[0,-1],"path":[[0,4,16.8]]},{"id":"a","label":"M","face":[0,-1],"path":[[0,4,10],[0.6,4,10],[1.1,4,9.6],[1.4500000000000002,3.4,9.9],[1.9000000000000001,3.7,10.8,2],[4.4,5.1,16.8,3]]},{"id":"g","label":"P","face":[0,1],"path":[[0,11,3.2],[1.1,11,3.2],[3.3000000000000003,11,10,4]]},{"id":"f","face":[0,1],"path":[[0,11,2.1],[1.7999999999999998,11,2.1],[2.8000000000000003,11,3.2]]},{"id":"e","label":"M","face":[0,-1],"path":[[0,11,10],[1.2,11,10],[1.7000000000000002,11,9.6],[2.0500000000000003,10.4,9.9],[2.5,10.7,10.8,2],[5,11,16.8,3]]}],"balls":[[[0,"d"],[1.1,"a",1],[4.4,"a"]],[[0,"g"],[1.7000000000000002,"e",1],[5,"e"]]],"steps":[[0,1,"Pass into the middle player"],[1,2,"Turn with the outside of the foot"],[2,3,"Dribble to the other end"],[3,4,"Passer jogs into the middle"]]},{"dur":5.8,"actors":[{"id":"b","label":"P","face":[0,-1],"path":[[0,4,16.8],[0.5,4,16.8],[2.7,4,10,4]]},{"id":"a","face":[0,-1],"path":[[0,4,17.900000000000002],[1.2,4,17.900000000000002],[2.2,4,16.8]]},{"id":"c","face":[0,1],"path":[[0,4,3.2]]},{"id":"d","label":"M","face":[0,1],"path":[[0,4,10],[0.7,4,10],[1,4.55,10.15],[1.6500000000000001,4.3,8.8,2],[4.4,5.1,3.2,3]]},{"id":"e","label":"P","face":[0,-1],"path":[[0,11,16.8],[1.1,11,16.8],[3.3000000000000003,11,10,4]]},{"id":"f","face":[0,1],"path":[[0,11,3.2]]},{"id":"g","label":"M","face":[0,1],"path":[[0,11,10],[1.2999999999999998,11,10],[1.6,11.55,10.15],[2.25,11.3,8.8,2],[5,12.1,3.2,3]]}],"balls":[[[0,"b"],[1.1,4.1,10,1],[1.6,4.2,8.5],[1.7200000000000002,"d"],[4.4,"d"]],[[0,"e"],[1.7000000000000002,11.1,10,1],[2.2,11.2,8.5],[2.3200000000000003,"g"],[5,"g"]]],"steps":[[0,1,"Pass into the middle player"],[1,2,"Open up and let it run across you"],[2,3,"Dribble to the other end"],[3,4,"Passer jogs into the middle"]]}],"what":["Pass into the middle player.","They turn: inside, outside, or let it run.","Dribble to the far end.","Passer jogs into the middle. Keep it going."]},{"file":"2-round-the-goal-1v1","title":"2 · Round the Goal 1 v 1","sub":"Each team on its own pitch · 2 goals on the top line","w":15,"h":20,"goals":[[3.5,0,-1],[11.5,0,-1]],"cones":[[0,0],[15,0],[0,20],[15,20]],"coaches":[[-1.4,10,1],[16.4,10,5]],"reps":[{"dur":5,"actors":[{"id":"S","label":"S","face":[0,-1],"path":[[0,7.5,15]]},{"id":"R","label":"R","face":[0,1],"path":[[0,7.5,7.5],[1,7.5,8],[1.25,7.5,8.1],[1.7,7,7.6,3],[3,4.6,3.2]]},{"id":"D","label":"D","col":"#f2b61b","face":[0,1],"path":[[0,7.5,0.6],[0.3,7.5,0.6],[0.8,9.6,-1.5],[1.3,12.6,-1.6,2],[1.8,13,0.6],[3.4,6.5,3.2]]},{"id":"q0","face":[0,-1],"path":[[0,7.5,16.4]]},{"id":"q1","face":[0,-1],"path":[[0,7.5,17.5]]},{"id":"w0","col":"#f2b61b","face":[0,1],"path":[[0,6.6,-2.6]]},{"id":"w1","col":"#f2b61b","face":[0,1],"path":[[0,8.4,-2.6]]}],"look":[[0.5,1.5,"R"]],"balls":[[[0,"S"],[1.25,"R",1],[3,"R"],[3.4,3.5,-0.5,4]],[[0,"q0"]],[[0,"q1"]]],"steps":[[0,1,"Server passes in"],[0.3,2,"Defender runs round a goal"],[0.9,3,"Receiver looks over the shoulder… turns away"],[3,4,"Score in the other goal"]]},{"dur":5,"actors":[{"id":"S","label":"S","face":[0,-1],"path":[[0,7.5,15]]},{"id":"R","label":"R","face":[0,1],"path":[[0,7.5,7.5],[1,7.5,8],[1.25,7.5,8.1],[1.7,8,7.6,3],[3,10.4,3.2]]},{"id":"D","label":"D","col":"#f2b61b","face":[0,1],"path":[[0,7.5,0.6],[0.3,7.5,0.6],[0.8,5.4,-1.5],[1.3,2.4,-1.6,2],[1.8,2,0.6],[3.4,8.5,3.2]]},{"id":"q0","face":[0,-1],"path":[[0,7.5,16.4]]},{"id":"q1","face":[0,-1],"path":[[0,7.5,17.5]]},{"id":"w0","col":"#f2b61b","face":[0,1],"path":[[0,6.6,-2.6]]},{"id":"w1","col":"#f2b61b","face":[0,1],"path":[[0,8.4,-2.6]]}],"look":[[0.5,1.5,"R"]],"balls":[[[0,"S"],[1.25,"R",1],[3,"R"],[3.4,11.5,-0.5,4]],[[0,"q0"]],[[0,"q1"]]],"steps":[[0,1,"Server passes in"],[0.3,2,"Defender runs round a goal"],[0.9,3,"Receiver looks over the shoulder… turns away"],[3,4,"Score in the other goal"],[4,null,"Next defender from behind the goals. Swap after 5 min"]]}],"what":["Server passes in to the receiver.","Defender runs round a goal: their choice.","Receiver looks over the shoulder and turns away.","Score in the other goal."]},{"file":"3-round-the-goal-2v2","title":"3 · Round the Goal 2 v 2","sub":"Each team on its own pitch · 2 defenders, server joins in","w":15,"h":20,"goals":[[3.5,0,-1],[11.5,0,-1]],"cones":[[0,0],[15,0],[0,20],[15,20]],"coaches":[[-1.4,10,1],[16.4,10,5]],"reps":[{"dur":5.4,"look":[[0.5,1.6,"R"]],"steps":[[0,1,"Server passes in, then joins in"],[0.3,2,"Both defenders run round the same goal"],[0.9,3,"Receiver looks… turns away from them"],[2.9,4,"2 v 2: use your team-mate"],[3.6,5,"Score in either goal"]],"actors":[{"id":"S","label":"S","face":[0,-1],"path":[[0,7.5,15],[0.4,7.5,15],[3,2.4,5.6]]},{"id":"R","label":"R","face":[0,1],"path":[[0,7.5,7.5],[1,7.5,8],[1.3,7.5,8.1],[1.75,6.9,7.6,3],[2.9,5.4,5]]},{"id":"D1","label":"D","col":"#f2b61b","face":[0,1],"path":[[0,7,0.6],[0.3,7,0.6],[0.8,9.6,-1.5],[1.3,12.6,-1.6,2],[1.8,13,0.6],[3.5,5,3.4]]},{"id":"D2","label":"D","col":"#f2b61b","face":[0,1],"path":[[0,8,0.6],[0.7,8,0.6],[1.2,9.8,-1.9],[1.7,12.9,-2],[2.2,13.4,0.6],[3.4,9.5,4.5]]},{"id":"q0","face":[0,-1],"path":[[0,7.5,16.4]]},{"id":"q1","face":[0,-1],"path":[[0,7.5,17.5]]},{"id":"w0","col":"#f2b61b","face":[0,1],"path":[[0,7.5,-2.6]]}],"balls":[[[0,"S"],[1.3,"R",1],[2.9,"R"],[3.25,"S",4],[3.45,"S"],[3.9,3.4,-0.5,5]],[[0,"q0"]],[[0,"q1"]]]},{"dur":5.4,"look":[[0.5,1.6,"R"]],"steps":[[0,1,"Server passes in, then joins in"],[0.3,2,"This time round the other goal"],[0.9,3,"Receiver looks… turns away from them"],[2.6,4,"Space to go? Score quickly"],[4,null,"Next pairs in. Swap attackers and defenders after 5 min"]],"actors":[{"id":"S","label":"S","face":[0,-1],"path":[[0,7.5,15],[0.4,7.5,15],[2.6,8.8,8.6]]},{"id":"R","label":"R","face":[0,1],"path":[[0,7.5,7.5],[1,7.5,8],[1.3,7.5,8.1],[1.75,8.1,7.6],[2.6,9.6,4.6]]},{"id":"D1","label":"D","col":"#f2b61b","face":[0,1],"path":[[0,8,0.6],[0.3,8,0.6],[0.8,5.4,-1.5],[1.3,2.4,-1.6],[1.8,2,0.6],[3.2,7.5,3.4]]},{"id":"D2","label":"D","col":"#f2b61b","face":[0,1],"path":[[0,7,0.6],[0.7,7,0.6],[1.2,5.2,-1.9],[1.7,2.1,-2],[2.2,1.6,0.6],[3.4,5.5,4.5]]},{"id":"q0","face":[0,-1],"path":[[0,7.5,16.4]]},{"id":"q1","face":[0,-1],"path":[[0,7.5,17.5]]},{"id":"w0","col":"#f2b61b","face":[0,1],"path":[[0,7.5,-2.6]]}],"balls":[[[0,"S"],[1.3,"R"],[2.6,"R"],[3.05,11.6,-0.5]],[[0,"q0"]],[[0,"q1"]]]}],"what":["Server passes in, then joins in.","Both defenders run round the same goal.","Receiver looks and turns away from them.","2 v 2: use your team-mate.","Score in either goal."]}]; SC.forEach(E.prepScene);
+const A = [...document.querySelectorAll('.anim')].map((el) => ({ el, sc: SC[+el.dataset.sc], t0: performance.now() - 1500, paused: false, at: 0, seen: true }));
+A.forEach((a) => { a.el.onclick = () => { if (a.paused) { a.t0 = performance.now() - a.at * 1000; a.paused = false; } else { a.at = (performance.now() - a.t0) / 1000; a.paused = true; } }; });
+if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { A.find((a) => a.el === e.target).seen = e.isIntersecting; })); A.forEach((a) => io.observe(a.el)); }
+function tick(now) { A.forEach((a) => { if (!a.paused && (a.seen || !a.el.firstChild)) a.el.innerHTML = E.render3d(a.sc, (now - a.t0) / 1000); }); requestAnimationFrame(tick); }
+requestAnimationFrame(tick);
+</script>
+</body></html>
